@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chuleta, la chihuahua negra · Novela interactiva</title>
+  <meta name="description" content="Chuleta, la chihuahua negra: una novela interactiva por capítulos, tierna y divertida, con decisiones y tres finales.">
+  <meta name="theme-color" content="#c8441f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ PANTALLA DE INICIO ============ -->
+    <section id="title-screen" class="screen title-screen" aria-label="Pantalla de inicio">
+      <div class="title-art" role="img" aria-label="Chuleta, una chihuahua negra con una capa roja, posa orgullosa en el parque al atardecer."></div>
+
+      <div class="title-panel">
+        <p class="title-kicker">Una novela interactiva por capítulos</p>
+        <h1 class="title-main">
+          <span class="t1">Chuleta,</span>
+          <span class="t2">la chihuahua negra</span>
+        </h1>
+        <p class="title-tagline">Pequeña, valiente y con muchísimo carácter. Hoy se juega el Hueso de Oro.</p>
+
+        <div class="title-actions">
+          <button id="btn-start" class="btn btn-primary" type="button">Comenzar la historia</button>
+        </div>
+
+        <p class="title-meta">5 capítulos · 3 finales · Se juega con clic, toque o teclado</p>
+        <p id="title-progress" class="title-progress" hidden></p>
+
+        <p class="title-credit">Hecha con cariño para Luis · Ilustraciones creadas para esta historia</p>
+      </div>
+    </section>
+
+    <!-- ============ PANTALLA DE JUEGO ============ -->
+    <section id="game-screen" class="screen game-screen" aria-label="Historia" hidden>
+      <div class="bg-layer" id="bg-a"></div>
+      <div class="bg-layer" id="bg-b"></div>
+      <div class="scene-vignette" aria-hidden="true"></div>
+
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <header class="hud">
+        <button id="btn-home" class="hud-btn" type="button" aria-label="Volver a la pantalla de inicio">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Inicio
+        </button>
+        <div class="hud-title">Chuleta, la chihuahua negra</div>
+        <div class="hud-chapter" id="hud-chapter">Capítulo 1 de 5</div>
+      </header>
+
+      <div class="chapter-banner" id="chapter-banner" aria-hidden="true">
+        <small id="banner-kicker">Capítulo 1</small>
+        <strong id="banner-title">El anuncio</strong>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="choices" id="choices" role="group" aria-label="Opciones" hidden></div>
+
+        <div class="dialogue-row">
+          <div class="portrait" id="portrait" aria-hidden="true">
+            <img id="portrait-img" src="assets/images/chuleta-feliz.webp" alt="">
+          </div>
+          <div class="dialogue" id="dialogue" aria-label="Cuadro de diálogo">
+            <div class="name-tag" id="name-tag" hidden>Chuleta</div>
+            <p class="dialogue-text" id="dialogue-text" aria-live="polite"></p>
+            <span class="advance-hint" id="advance-hint" aria-hidden="true" hidden></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PANTALLA DE FINAL ============ -->
+    <section id="ending-screen" class="screen ending-screen" aria-label="Final de la historia" hidden>
+      <div class="ending-card">
+        <p class="ending-kicker" id="ending-kicker">Final 1 de 3</p>
+        <h2 class="ending-title" id="ending-title">La Reina del Barrio</h2>
+        <p class="ending-subtitle" id="ending-subtitle"></p>
+
+        <div class="ending-stats" id="ending-stats"></div>
+        <p class="ending-style" id="ending-style"></p>
+
+        <div class="ending-progress">
+          <span id="ending-progress-text">Finales descubiertos: 1 de 3</span>
+          <span class="final-dots" id="ending-dots" aria-hidden="true"></span>
+        </div>
+
+        <div class="ending-actions">
+          <button id="btn-replay" class="btn btn-primary" type="button">Volver a empezar</button>
+          <button id="btn-ending-home" class="btn btn-ghost" type="button">Ir al inicio</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="fade-overlay" id="fade-overlay" aria-hidden="true"></div>
+
+  <noscript>
+    <p style="padding:24px;color:#fff6e6;font-family:sans-serif;text-align:center;">
+      Chuleta necesita JavaScript para contar su historia. Actívalo en tu navegador y vuelve a cargar la página.
+    </p>
+  </noscript>
+
+  <script src="js/story.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
